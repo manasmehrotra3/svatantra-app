@@ -1,0 +1,18 @@
+Svatantra includes or bundles the following third-party open-source components:
+
+1. Geist & Geist Mono Fonts (SIL Open Font License 1.1)
+   Copyright (c) 2023-2026 Vercel Inc.
+   https://github.com/vercel/geist-font
+
+2. SwiftTerm (MIT License)
+   Copyright (c) Miguel de Icaza
+   https://github.com/migueldeicaza/SwiftTerm
+
+3. Python Standard Runtime (PSF License 2.0)
+   https://www.python.org/psf/license/
+
+4. Pydantic (MIT License)
+   https://github.com/pydantic/pydantic
+
+5. websockets (BSD-3-Clause License)
+   https://github.com/python-websockets/websockets
