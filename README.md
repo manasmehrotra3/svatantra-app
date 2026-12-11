@@ -9,6 +9,8 @@
 - **Checks verified before coding.** The planner writes acceptance checks and criteria before any code exists, and sometimes gets an expected value wrong (a miscounted average, an off-by-one). A second agent, not the planner, now recomputes every expected value step by step and corrects wrong ones before a coder starts.
 - **Token limit per run** (Settings › Providers › Limits per run): you are warned at 80%. At the limit a run at full autonomy stops and keeps its accepted work; below that you are asked whether to raise the limit by half.
 - **Live token use** in the run header: tokens so far, the estimate from this project's earlier runs, and the limit. It turns orange past 80% of the limit or well over the estimate.
+- **Readable run reports.** Tables in the **Docs** tab (time and tokens, each agent, each task, the checks) are drawn as tables instead of raw Markdown.
+- **Settings in the app's theme.** The Settings window uses the same background, accent colour and muted notes as the rest of the app.
 
 Earlier in 1.4.0:
 - **Tests before code.** Before each task is coded, the tester writes its tests from the approved BRD and the task's criteria. The coder makes them pass and may not weaken them (Settings › Lessons › Tests first, on by default).
@@ -18,7 +20,45 @@ Earlier in 1.4.0:
 - **Run report.** Every run ends with a report in the **Docs** tab: time and tokens against the estimate, each agent's share, each task's attempts, what the checks found, and which savings came into play.
 - **Measured, not guessed.** A fixed benchmark of 10 goals with hidden acceptance tests runs before each release.
 
-Earlier in 1.3.0: the BRD, plan and architecture before coding, a cached repo map, lighter starts and evaluations, a security gate, flaky-test handling, memory of similar tasks, and the MCP server. In 1.2.0: pull requests, stopping a single agent, several runs at once, ACP agents and a read-only phone view.
+Earlier in 1.3.0: questions plus a BRD, implementation plan and architecture before coding, a cached repo map, lighter starts and evaluations, a security gate, flaky-test handling, memory of similar tasks, and the MCP server. In 1.2.0: pull requests after pushing, stopping a single agent, several runs at once, ACP agents, model lists read from the CLIs, rewinding and compacting Codex conversations on retries, and a read-only phone view. In 1.1.0: notes you send during a run reach the agent in its current turn, plan usage is read without spending a model call, and agent sessions no longer load your own MCP servers and settings.
+
+---
+
+## Features at a glance
+
+**Plan before code**
+- The planner can ask up to three product questions, then writes a **BRD**, an **implementation plan** and an **architecture** note into the run's **Docs** tab. At L1–L3 the run waits for **Approve and start**, **Revise with comment** or **Stop run**; at L4 they are shared up front and the run keeps going.
+- Each task's tests are written from the approved requirements before it is coded, and the expected values in the acceptance checks are verified by a second agent before anyone codes against them.
+
+**Each role on the agent that suits it**
+- By default Claude Code plans and evaluates, Codex codes, Gemini reviews by reading only, and the tester is always the agent that did not write the code. Every role's agent, model and effort can be changed, and any ACP agent (OpenCode, Goose, Kiro, Gemini CLI) can take roles you assign.
+- When an agent is signed out or at its 5-hour or weekly limit, its roles move to another signed-in agent, or the run waits for the earliest reset. Live plan usage for each agent sits in the sidebar.
+
+**Building**
+- Independent tasks run in parallel git worktrees that reuse your installed dependencies; on hard tasks Codex and Claude Code can both code and the better passing version is kept.
+- Tasks go to the coder that does that kind of work best in the project, and with a single coder the next independent task is coded while the current one is checked.
+- A cached repo map, low-effort starts for small tasks, light evaluation from the diff and related tests first keep token use down. A token limit per run and a live token meter keep it visible.
+
+**Proof before acceptance**
+- New tests must fail on the code from before the task, or they are sent back.
+- Deterministic gates: the build and tests, protected test scripts and dependencies, a deletion gate against rewrites that drop code, a removed-call gate, linters and a security gate on added lines. Flaky tests are rerun, and failures that already happened before the task don't count against it.
+- A hands-on evaluator checks every acceptance criterion with commands or a headless browser (Playwright), with evidence for each. An independent reviewer follows, and review comments are reproduced as failing tests before a coder has to act on them.
+- Before and after screenshots are compared for broken layouts, and a check that keeps failing while the tests pass is audited against the requirements.
+
+**Steering and reviewing**
+- Every agent streams live. Notes you send reach the working agent in its current turn; you can stop one agent or a whole run, queue goals, or dictate a goal by voice.
+- Each run ends with a **Change Story** (before/after screenshots), a **run report**, and **Review changes**, **Continue with a new instruction** and **Undo run**. Built-in terminal tabs and a diff view are there when you want to look closer.
+
+**Safe by construction**
+- Runs edit your working copy and leave changes uncommitted; a snapshot taken before the run makes **Undo run** clean. At full autonomy a run can push a `svatantra/*` branch and open a pull request, but never merges.
+- Agent commands run in a macOS sandbox that blocks credentials (`~/.ssh`, `~/.aws`, keychains) behind a local proxy that allows only package registries and the project's git host. Each run has limits on time, agents and, optionally, tokens.
+
+**Beyond a single run**
+- **Lessons** learned from rejected work are given to later runs on the same project.
+- **Run history** and **Analytics** (pass rates, run time, tokens and prompt-cache use per agent).
+- **Automations**: scheduled web-only tasks with no access to your projects, which notify you only when something changes.
+- An **MCP server** so Claude Code or Codex can start and steer runs, several runs at once across projects, and a read-only **phone view**.
+
 ---
 
 ## Requirements
@@ -29,6 +69,7 @@ Earlier in 1.3.0: the BRD, plan and architecture before coding, a cached repo ma
   - **Claude Code** (Claude Pro / Max subscription or Anthropic API key)
   - **Codex CLI** (ChatGPT Plus / Pro subscription or OpenAI API key)
   - **Gemini / Antigravity CLI** *(optional, used for independent read-only code review)*
+- *Optional:* the **GitHub CLI** (`gh`, signed in) for pull requests after pushing, and **Node** with **Chrome** for browser checks on web apps.
 
 > You do **not** need Python, `uv`, or any external runtime — Svatantra ships as a self-contained macOS app.
 
@@ -82,6 +123,8 @@ If you have the `agy` CLI installed and signed in with your Google AI plan, Svat
    - Changes are written directly to your working copy (uncommitted) so you can inspect every diff.
    - A safety snapshot is taken before every run — click **Undo run** anytime to revert cleanly.
    - Switch between **Light** and **Dark** appearance with `⇧⌘L`.
+5. At L1–L3, read the BRD, plan and architecture in the **Docs** tab and choose **Approve and start** (L4, the default, shares them and keeps going).
+6. When the run finishes, read its report in the **Docs** tab, then **Review changes**, **Continue with a new instruction**, or **Undo run**.
 
 ---
 
@@ -182,6 +225,7 @@ A few things are chosen per run rather than in Settings:
 - **Stop** stops the selected project's run; **Stop All** (`⌘.`) stops every run.
 - You can run goals in different projects at the same time; each project runs one goal at a time, and queued goals run one after another.
 - The run header shows elapsed time against the time limit, and **tokens used** so far against the estimate and the token limit (orange past 80% of the limit).
+- The message box under the stream sends a **note** to the run; it reaches the working agent in its current turn and every agent started after it.
 
 ---
 
@@ -198,4 +242,6 @@ A few things are chosen per run rather than in Settings:
 
 - **App says a CLI is not found after installing it:** Click **Check again** in **Settings → Providers** (or restart Svatantra).
 - **Rate limit hit mid-run:** Svatantra automatically moves roles to your other signed-in provider until the limit resets.
+- **A run stopped "by budget":** it reached its token limit in **Settings → Providers → Limits per run**. Work already accepted is kept; raise the limit or choose **No limit** and continue the run.
+- **No pull request after a push:** install the GitHub CLI and sign in (`gh auth login`), and check that **Open a pull request after pushing** is on in **Settings → Autonomy**.
 - **Uninstall:** Drag **Svatantra.app** from Applications to Trash. Optional cleanup: `rm -rf ~/Library/Logs/Svatantra`.
