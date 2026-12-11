@@ -19,8 +19,8 @@
 
 ## Install
 
-1. Download **`Svatantra-1.0.0.dmg`** from this repository (or Releases).
-2. Open `Svatantra-1.0.0.dmg` and drag **Svatantra.app** into **Applications**.
+1. Download **`Svatantra-1.1.0.dmg`** from this repository (or Releases).
+2. Open `Svatantra-1.1.0.dmg` and drag **Svatantra.app** into **Applications**.
 3. **First launch (macOS Gatekeeper):** Because this preview build is not notarized with an Apple Developer certificate yet, macOS may say the app cannot be verified on first launch. Clear the quarantine flag once in Terminal:
    ```bash
    xattr -dr com.apple.quarantine /Applications/Svatantra.app
