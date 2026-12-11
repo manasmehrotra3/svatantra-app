@@ -4,15 +4,21 @@
 
 ---
 
-## What's new in 1.3.0
+## What's new in 1.5.0
 
-- **BRD, implementation plan and architecture before coding.** The planner can ask up to three questions, then writes the three documents, shown in the run's **Docs** tab. At L1–L3 the run waits for **Approve and start**, **Revise with comment** or **Stop run**; at L4 they are shared without waiting. Optionally committed with the run (Settings › Lessons).
-- **Fewer tokens, faster runs:** a cached repo map for every agent, lighter starts for small tasks, diff-based evaluation when tests and checks already passed and no UI changed, and the tests related to a change run first.
-- **Better results:** a security gate on added lines, flaky and pre-existing test failures are no longer blamed on the change, and coders are told what went wrong in similar earlier tasks.
-- **Use Svatantra from Claude Code or Codex** through its MCP server (Settings › Providers).
+- **Checks verified before coding.** The planner writes acceptance checks and criteria before any code exists, and sometimes gets an expected value wrong (a miscounted average, an off-by-one). A second agent, not the planner, now recomputes every expected value step by step and corrects wrong ones before a coder starts.
+- **Token limit per run** (Settings › Providers › Limits per run): you are warned at 80%. At the limit a run at full autonomy stops and keeps its accepted work; below that you are asked whether to raise the limit by half.
+- **Live token use** in the run header: tokens so far, the estimate from this project's earlier runs, and the limit. It turns orange past 80% of the limit or well over the estimate.
 
-Earlier in 1.2.0: a pull request after pushing, stopping a single agent, command approvals at L1, several runs at once across projects, ACP agents (OpenCode, Kiro, Goose, Gemini CLI), models read from the CLIs, and a read-only phone view.
+Earlier in 1.4.0:
+- **Tests before code.** Before each task is coded, the tester writes its tests from the approved BRD and the task's criteria. The coder makes them pass and may not weaken them (Settings › Lessons › Tests first, on by default).
+- **Wrong checks are caught.** When the tests pass but the same acceptance check keeps failing, an evaluator works out the right answer from the requirements. A check that was itself wrong is corrected or dropped, instead of throwing away correct code.
+- **Visual check.** Before and after screenshots are compared for broken layouts, overlaps, missing content and error screens. Problems show on the change story, and below full autonomy you are asked whether to fix them.
+- **Smarter use of coders.** Each task goes to the coder that does that kind of work best in the project (UI, tests, refactors and so on), and with a single coder, independent tasks are coded while others are being checked.
+- **Run report.** Every run ends with a report in the **Docs** tab: time and tokens against the estimate, each agent's share, each task's attempts, what the checks found, and which savings came into play.
+- **Measured, not guessed.** A fixed benchmark of 10 goals with hidden acceptance tests runs before each release.
 
+Earlier in 1.3.0: the BRD, plan and architecture before coding, a cached repo map, lighter starts and evaluations, a security gate, flaky-test handling, memory of similar tasks, and the MCP server. In 1.2.0: pull requests, stopping a single agent, several runs at once, ACP agents and a read-only phone view.
 ---
 
 ## Requirements
@@ -30,8 +36,8 @@ Earlier in 1.2.0: a pull request after pushing, stopping a single agent, command
 
 ## Install
 
-1. Download **`Svatantra-1.3.0.dmg`** from this repository (or Releases).
-2. Open `Svatantra-1.3.0.dmg` and drag **Svatantra.app** into **Applications**.
+1. Download **`Svatantra-1.5.0.dmg`** from this repository (or Releases).
+2. Open `Svatantra-1.5.0.dmg` and drag **Svatantra.app** into **Applications**.
 3. **First launch (macOS Gatekeeper):** Because this preview build is not notarized with an Apple Developer certificate yet, macOS may say the app cannot be verified on first launch. Clear the quarantine flag once in Terminal:
    ```bash
    xattr -dr com.apple.quarantine /Applications/Svatantra.app
@@ -91,7 +97,7 @@ Open **Svatantra → Settings** (`⌘,`). Settings are saved automatically and a
 | **Default models** | The model and reasoning effort each agent uses unless a role picks its own. **Set in CLI** leaves the choice to the agent's own settings. Codex's model list comes from the Codex CLI, so new models appear without an app update. Higher effort thinks longer and uses more of your plan. |
 | **Other agent (ACP)** | Adds one more agent that speaks the Agent Client Protocol, for example OpenCode (`opencode acp`), Kiro (`kiro-cli acp`), Goose (`goose acp`), Gemini CLI (`gemini --acp`) or Antigravity (`agy acp`). Pick one from **Known agents** or type the command, give it a name, and **Save**. It then appears under **Agents**, where you can give it roles; it never takes a role on its own. It may always read files, may edit only in coding roles, and at L1 its commands and edits come to you for approval. |
 | **Phone view** | **Serve a read-only view of the runs** shows each run's progress, working agents, tasks and the decisions waiting for you, live, in any browser. It cannot change anything; answer decisions on the Mac. Prompts and tool output are not sent. By default it is reachable from this Mac only; **Reachable from other devices** opens it to your Wi-Fi or Tailscale network (plain HTTP, so prefer Tailscale on shared networks). **Copy link** copies a link that contains a secret; **New link** makes earlier links stop working. |
-| **Limits per run** | **Run time limit**: 1–24 hours (default 8). **Agents at once**: 1–3, at most one per agent. Spending stays within your plans; there is no dollar cap. |
+| **Limits per run** | **Run time limit**: 1–24 hours (default 8). **Agents at once**: 1–3, at most one per agent. **Token limit**: none (default) or 0.5M–20M tokens per run; a warning at 80%, and at the limit the run stops (L4) or asks whether to raise it by half (L1–L3). Spending stays within your plans; there is no dollar cap. |
 | **Check again** | Looks for the CLIs again, for example after installing one. |
 
 ### Agents
@@ -139,6 +145,7 @@ Pick a project to see the lessons Svatantra wrote down after runs in which somet
 - Edit, delete, or **Add lesson**, then **Save** (`⌘S`). One sentence each works best.
 - **Keep lessons in the repository (LESSONS.md)**: on, the file sits at the project root so it can be committed and shared; off, it stays in `.svatantra/`, which git ignores.
 - **Commit the BRD, plan and architecture with the run**: once approved, they are also saved under `docs/svatantra/<date>-<goal>/` and committed before the first task, so the branch and its pull request carry them. Off by default (they stay in `.svatantra/runs/<run>/` and the run's **Docs** tab).
+- **Write each task's tests from the requirements before coding**: before a task is coded, the tester writes its tests from the approved BRD and the task's criteria, through the interface the plan names. They fail at first; the coder makes them pass and is told not to weaken them, and the evaluator sees any change it made to them. Needs a test command. On by default.
 
 ### About
 
@@ -159,6 +166,14 @@ In **Settings › Providers**, copy the command for Claude Code or Codex and run
 - **Flaky and old test failures**: a failing suite is run once more. If it passes, the test is reported as flaky and not held against the change. If the failing tests also fail on the code from before the task, they are not counted against it.
 - **Related tests first**: on pytest, Jest, Vitest and Go projects, the tests related to the change (or those that failed last time) run first. If they fail, the full suite is skipped for that attempt; a task is accepted only on the full suite.
 - **Memory of similar tasks**: each task's problems are kept in `.svatantra/task_memory.jsonl`. A new task that resembles one that was rejected before gets told what went wrong then.
+- **Coder by kind of task**: with "Pick the coder from history" on, each task is also classed as UI, tests, refactor, docs, config or code. When one coder clearly does better on that kind in this project (at least 4 tasks each, 20 points apart), it codes that task.
+- **Coding while checking**: with a single coder, independent tasks that share no files are coded in their own worktree while the other tasks are being tested, evaluated and reviewed.
+- **Visual check**: when the run takes before and after screenshots, an evaluator compares each pair and lists what looks broken (overlaps, cut-off or missing content, error screens, or the change not showing). Problems appear on the change story, and below full autonomy you are asked whether a coder should fix them.
+- **Checks verified before coding**: right after planning, a second agent (not the planner) recomputes every expected value in the acceptance checks and criteria, step by step, and corrects wrong ones before anyone codes against them. It costs one short session and only runs when a check or criterion states an expected value.
+- **Check audit**: when the tests pass but an acceptance check fails the same way twice, an evaluator works the expected result out from the requirements. If the check itself was wrong (the planner wrote it before any code existed), it is corrected or dropped and the same code is checked again, and the lessons from that run leave it out.
+- **Run report**: at the end of each run, `REPORT.md` (in the run's **Docs** tab and through MCP) shows minutes and tokens against the estimate, the cache share, each agent's sessions and tokens, each task's kind, attempts and coder, what the checks found, and which of the savings above came into play.
+
+A fixed benchmark (`bench/` in the source) runs 10 goals on two sample projects against hidden acceptance tests before each release, so changes like these are measured rather than guessed.
 
 ### Choices made on the Run screen
 
@@ -166,6 +181,7 @@ A few things are chosen per run rather than in Settings:
 - **Stop agent**, on a working agent's transcript, stops that one agent; the run carries on.
 - **Stop** stops the selected project's run; **Stop All** (`⌘.`) stops every run.
 - You can run goals in different projects at the same time; each project runs one goal at a time, and queued goals run one after another.
+- The run header shows elapsed time against the time limit, and **tokens used** so far against the estimate and the token limit (orange past 80% of the limit).
 
 ---
 
