@@ -1,10 +1,14 @@
 # Svatantra for macOS
 
-**Svatantra** is a multi-agent coding orchestrator for macOS. Point it at any project folder, describe a goal, and Svatantra coordinates frontier coding agents (**Claude Code**, **Codex**, and optionally **Gemini**) to plan, design, implement, test, evaluate, and review changes directly in your workspace — using **your own accounts and credentials**.
+**Svatantra** is a multi-agent coding orchestrator for macOS. Point it at any project folder, describe a goal, and Svatantra coordinates frontier coding agents (**Claude Code**, **Codex**, and optionally **Gemini**) to plan, design, implement, test, evaluate, and review changes directly in your workspace, using **your own accounts and credentials**.
 
 ---
 
-## What's new in 1.6.0
+## What's new in 1.7.0
+
+This maintenance build keeps the 1.6.0 workflows and settings. It separates provider integrations, task checks and app screens, improves cleanup after commands, and keeps the app and engine version numbers in sync.
+
+### Earlier in 1.6.0
 
 - **Command Palette (`⌘K`) and full keyboard navigation.** Jump across screens (`⌘1`–`⌘7`), projects, active and recent runs, project files, and actions from anywhere. Navigate back and forward (`⌘[` / `⌘]`), cycle or close Workspace tabs (`⇧⌘[` / `⇧⌘]`, `⌘W`), toggle the sidebar (`⌘\`), toggle the run inspector (`⌥⌘I`), and focus sidebar search (`⌘/`).
 - **Upgraded Run supervision.** Pending decision cards pin above the composer so approvals and countdowns never scroll out of reach. Search the live stream, collapse or expand all tool calls at once, switch between concurrent project runs from the top bar, stop an individual agent directly from the Run screen, and see a visual token budget bar in the run header.
@@ -25,7 +29,7 @@ Earlier in 1.4.0:
 - **Visual check.** Before and after screenshots are compared for broken layouts, overlaps, missing content and error screens. Problems show on the change story, and below full autonomy you are asked whether to fix them.
 - **Smarter use of coders.** Each task goes to the coder that does that kind of work best in the project (UI, tests, refactors and so on), and with a single coder, independent tasks are coded while others are being checked.
 - **Run report.** Every run ends with a report in the **Docs** tab: time and tokens against the estimate, each agent's share, each task's attempts, what the checks found, and which savings came into play.
-- **Measured, not guessed.** A fixed benchmark of 10 goals with hidden acceptance tests runs before each release.
+- **Measured, not guessed.** A fixed benchmark covers 10 goals with hidden acceptance tests.
 
 Earlier in 1.3.0: questions plus a BRD, implementation plan and architecture before coding, a cached repo map, lighter starts and evaluations, a security gate, flaky-test handling, memory of similar tasks, and the MCP server. In 1.2.0: pull requests after pushing, stopping a single agent, several runs at once, ACP agents, model lists read from the CLIs, rewinding and compacting Codex conversations on retries, and a read-only phone view. In 1.1.0: notes you send during a run reach the agent in its current turn, plan usage is read without spending a model call, and agent sessions no longer load your own MCP servers and settings.
 
@@ -78,14 +82,14 @@ Earlier in 1.3.0: questions plus a BRD, implementation plan and architecture bef
   - **Gemini / Antigravity CLI** *(optional, used for independent read-only code review)*
 - *Optional:* the **GitHub CLI** (`gh`, signed in) for pull requests after pushing, and **Node** with **Chrome** for browser checks on web apps.
 
-> You do **not** need Python, `uv`, or any external runtime — Svatantra ships as a self-contained macOS app.
+> You do **not** need Python, `uv`, or any external runtime, Svatantra ships as a self-contained macOS app.
 
 ---
 
 ## Install
 
-1. Download **`Svatantra-1.6.0.dmg`** from this repository (or Releases).
-2. Open `Svatantra-1.6.0.dmg` and drag **Svatantra.app** into **Applications**.
+1. Download **`Svatantra-1.7.0.dmg`** from this repository (or Releases).
+2. Open `Svatantra-1.7.0.dmg` and drag **Svatantra.app** into **Applications**.
 3. **First launch (macOS Gatekeeper):** Because this preview build is not notarized with an Apple Developer certificate yet, macOS may say the app cannot be verified on first launch. Clear the quarantine flag once in Terminal:
    ```bash
    xattr -dr com.apple.quarantine /Applications/Svatantra.app
@@ -128,7 +132,7 @@ If you have the `agy` CLI installed and signed in with your Google AI plan, Svat
 3. Describe your goal in the composer and press **Run** (`⌘↩`).
 4. Watch agents plan, code, test, evaluate, and review live:
    - Changes are written directly to your working copy (uncommitted) so you can inspect every diff.
-   - A safety snapshot is taken before every run — click **Undo run** anytime to revert cleanly.
+   - A safety snapshot is taken before every run, click **Undo run** anytime to revert cleanly.
    - Switch between **Light** and **Dark** appearance with `⇧⌘L`.
 5. At L1–L3, read the BRD, plan and architecture in the **Docs** tab and choose **Approve and start** (L4, the default, shares them and keeps going).
 6. When the run finishes, read its report in the **Docs** tab, then **Review changes**, **Continue with a new instruction**, or **Undo run**.
@@ -223,7 +227,7 @@ In **Settings › Providers**, copy the command for Claude Code or Codex and run
 - **Check audit**: when the tests pass but an acceptance check fails the same way twice, an evaluator works the expected result out from the requirements. If the check itself was wrong (the planner wrote it before any code existed), it is corrected or dropped and the same code is checked again, and the lessons from that run leave it out.
 - **Run report**: at the end of each run, `REPORT.md` (in the run's **Docs** tab and through MCP) shows minutes and tokens against the estimate, the cache share, each agent's sessions and tokens, each task's kind, attempts and coder, what the checks found, and which of the savings above came into play.
 
-A fixed benchmark (`bench/` in the source) runs 10 goals on two sample projects against hidden acceptance tests before each release, so changes like these are measured rather than guessed.
+A fixed benchmark (`bench/` in the source) runs 10 goals on two sample projects against hidden acceptance tests, so changes like these are measured rather than guessed.
 
 ### Choices made on the Run screen
 
