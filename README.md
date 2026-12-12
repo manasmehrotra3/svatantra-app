@@ -4,8 +4,15 @@
 
 ---
 
-## What's new in 1.5.0
+## What's new in 1.6.0
 
+- **Command Palette (`⌘K`) and full keyboard navigation.** Jump across screens (`⌘1`–`⌘7`), projects, active and recent runs, project files, and actions from anywhere. Navigate back and forward (`⌘[` / `⌘]`), cycle or close Workspace tabs (`⇧⌘[` / `⇧⌘]`, `⌘W`), toggle the sidebar (`⌘\`), toggle the run inspector (`⌥⌘I`), and focus sidebar search (`⌘/`).
+- **Upgraded Run supervision.** Pending decision cards pin above the composer so approvals and countdowns never scroll out of reach. Search the live stream, collapse or expand all tool calls at once, switch between concurrent project runs from the top bar, stop an individual agent directly from the Run screen, and see a visual token budget bar in the run header.
+- **Smarter Composer.** Switch clearly between steering a live run and queueing a follow-up goal, attach project files with the `@file` picker or drag-and-drop, and start faster from quick-start templates on the empty Run screen.
+- **Unified & split diffs, syntax highlighting, and interactive Change Story.** Inspect code and per-task diffs with syntax highlighting, line numbers, Unified or Side-by-Side Split mode, and hunk jumping. Compare before/after screenshots with a draggable Slider curtain or Split view. Expand **Docs** (BRD, Plan, Architecture, Report) into a wide reader and approve plans directly from the Docs tab.
+- **Dashboard, History, Analytics, and Settings polish.** First-run onboarding checklist and quick actions on project cards, drag-and-drop folders to add projects, resizable sidebar and automations panels, collapsible sidebar plan usage, sortable **Run history** with a Tokens column and context menu, **Swift Charts** in Analytics (runs by day, token and cache trends, pass rate by task kind), scannable **QR code** for Phone view, visual role pipeline in Settings, and consistent theming across terminals, diffs, and panels.
+
+Earlier in 1.5.0:
 - **Checks verified before coding.** The planner writes acceptance checks and criteria before any code exists, and sometimes gets an expected value wrong (a miscounted average, an off-by-one). A second agent, not the planner, now recomputes every expected value step by step and corrects wrong ones before a coder starts.
 - **Token limit per run** (Settings › Providers › Limits per run): you are warned at 80%. At the limit a run at full autonomy stops and keeps its accepted work; below that you are asked whether to raise the limit by half.
 - **Live token use** in the run header: tokens so far, the estimate from this project's earlier runs, and the limit. It turns orange past 80% of the limit or well over the estimate.
@@ -77,8 +84,8 @@ Earlier in 1.3.0: questions plus a BRD, implementation plan and architecture bef
 
 ## Install
 
-1. Download **`Svatantra-1.5.0.dmg`** from this repository (or Releases).
-2. Open `Svatantra-1.5.0.dmg` and drag **Svatantra.app** into **Applications**.
+1. Download **`Svatantra-1.6.0.dmg`** from this repository (or Releases).
+2. Open `Svatantra-1.6.0.dmg` and drag **Svatantra.app** into **Applications**.
 3. **First launch (macOS Gatekeeper):** Because this preview build is not notarized with an Apple Developer certificate yet, macOS may say the app cannot be verified on first launch. Clear the quarantine flag once in Terminal:
    ```bash
    xattr -dr com.apple.quarantine /Applications/Svatantra.app
