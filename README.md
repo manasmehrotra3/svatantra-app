@@ -6,6 +6,8 @@ One frontier model shouldn't have to plan, design, code, test, and review everyt
 
 Everything happens directly in your working copy, nothing is committed or pushed by default, every agent streams live, and **Undo run** puts the repo back to where it started in one click.
 
+For the full story behind Svatantra, screenshots, interactive diagrams, and what got thrown away along the way, read the write-up: [I was cooking, cooking my own ADE!](https://www.manasmehrotra.info/blog/svatantra-my-own-ade).
+
 ---
 
 ## Why an ADE instead of another chat sidebar
