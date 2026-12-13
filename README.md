@@ -233,12 +233,13 @@ Vibes are a terrible way to tell whether an orchestration change actually helped
 
 ---
 
-## What's new in 1.7.0
+## What's new in 1.7.1
 
-This maintenance release keeps the 1.6.0 workflows, settings, and model defaults intact while cleaning up internals: provider integrations, task checks, and app screens are now separated into focused modules, subprocess cleanup after commands is tighter, and the app and bundled engine stay strictly version-synced.
+A rebuild of 1.7.0 with no changes to features, settings, or model defaults. The build now pins the bundled engine's Python version (3.12) so every release is built the same way.
 
 ### Earlier releases
 
+- **1.7.0:** Maintenance release with the 1.6.0 workflows, settings, and model defaults intact: provider integrations, task checks, and app screens separated into focused modules; tighter subprocess cleanup after commands; app and bundled engine versions kept in sync.
 - **1.6.0:** Command Palette (`⌘K`) and full keyboard navigation (`⌘1` to `⌘7`, `⌘[` / `⌘]`, `⇧⌘[` / `⇧⌘]`, `⌘W`, `⌘\`, `⌥⌘I`, `⌘/`); pinned decision cards above the composer, live stream search, collapse/expand all tool calls, top-bar concurrent run switcher, per-agent stop button, and visual token budget bar; smarter Composer with steer vs queue clarity, `@file` picker, drag-and-drop files, and quick-start templates; syntax-highlighted unified and side-by-side split diffs with hunk jumping, draggable Slider curtain on the Change Story, and wide **Docs** reader with direct plan approval; onboarding checklist, drag-and-drop project adding, resizable panels, sortable **Run history** with Tokens column, **Swift Charts** in Analytics, scannable **QR code** for Phone view, visual role pipeline in Settings, and consistent theming across terminals, diffs, and panels.
 - **1.5.0:** Pre-coding verification of expected values in acceptance checks and criteria by a second agent; per-run token limit with 80% warning and live token meter in the run header; rendered Markdown tables in run reports; themed Settings window.
 - **1.4.0:** Tests written from the approved BRD before coding; stuck-check auditing against requirements; visual before/after screenshot checks; task-kind coder routing and pipelined coding while checking; end-of-run `REPORT.md`; fixed 10-goal benchmark.
@@ -262,8 +263,8 @@ This maintenance release keeps the 1.6.0 workflows, settings, and model defaults
 
 ## Install
 
-1. Download **`Svatantra-1.7.0.dmg`** from this repository (or Releases).
-2. Open `Svatantra-1.7.0.dmg` and drag **Svatantra.app** into **Applications**.
+1. Download **`Svatantra-1.7.1.dmg`** from this repository (or Releases).
+2. Open `Svatantra-1.7.1.dmg` and drag **Svatantra.app** into **Applications**.
 3. **First launch (macOS Gatekeeper):** Preview builds are not notarized with an Apple Developer certificate yet, so macOS may warn that the app cannot be verified. Clear the quarantine flag once in Terminal:
    ```bash
    xattr -dr com.apple.quarantine /Applications/Svatantra.app
